@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诗词接龙 · 趣味古诗小游戏</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📜 诗词接龙</h1>
+    <p class="subtitle">接上一句诗的尾字，看看你能一口气接多长！</p>
+  </header>
+
+  <section class="modes" id="modePanel">
+    <button class="mode-btn" data-mode="timed">⏱ 60 秒挑战</button>
+    <button class="mode-btn" data-mode="free">🌿 自由模式</button>
+  </section>
+
+  <section class="stats" id="statsPanel" hidden>
+    <div class="stat"><span class="stat-label">分数</span><span class="stat-value" id="score">0</span></div>
+    <div class="stat"><span class="stat-label">连胜</span><span class="stat-value" id="streak">0</span></div>
+    <div class="stat" id="timerStat"><span class="stat-label">剩余时间</span><span class="stat-value" id="timer">60s</span></div>
+    <div class="stat"><span class="stat-label">最高分</span><span class="stat-value" id="best">0</span></div>
+  </section>
+
+  <section class="game" id="gamePanel" hidden>
+    <div class="current-card">
+      <div class="current-label">当前诗句</div>
+      <div class="current-word" id="currentWord">床前明月光</div>
+      <div class="current-pinyin" id="currentPinyin">李白 · 《静夜思》</div>
+      <div class="current-meaning" id="currentMeaning"></div>
+    </div>
+
+    <div class="prompt">请接一句含有「<span id="needChar">光</span>」字的诗</div>
+
+    <div class="input-row">
+      <input id="answer" type="text" maxlength="12" placeholder="输入一句古诗" autocomplete="off">
+      <button id="submitBtn" class="primary-btn">接龙</button>
+    </div>
+    <div class="btn-row">
+      <button id="hintBtn" class="ghost-btn">💡 提示</button>
+      <button id="changeBtn" class="ghost-btn">🔄 换个开头</button>
+      <button id="endBtn" class="ghost-btn">🏁 结束游戏</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="chain">
+      <div class="chain-title">接龙记录（<span id="chainCount">0</span> 句）</div>
+      <div class="chain-list" id="chainList"></div>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>玩法说明</h2>
+    <ul>
+      <li>系统会从上一句诗里挑一个接头字（优先用尾字），请接一句含有这个字的真实古诗名句。</li>
+      <li>答对一句得 10 分，连续答对可累积连胜。</li>
+      <li>60 秒挑战：在 60 秒内尽可能多接；自由模式：没有时间限制。</li>
+      <li>想不到时可以点「提示」查看一句可接的诗。</li>
+      <li>若当前诗句里每个字都无诗句可接，本轮自动获胜，奖励 50 分。</li>
+      <li>最高分保存在本机浏览器中，刷新页面也不会丢失。</li>
+    </ul>
+  </section>
+
+  <footer>纯前端小游戏 · 无需联网 · 打开即玩</footer>
+</div>
+
+<div class="overlay" id="gameOver" hidden>
+  <div class="overlay-card">
+    <h2 id="overTitle">时间到！</h2>
+    <p class="over-score">本局得分：<strong id="finalScore">0</strong></p>
+    <p class="over-detail" id="finalDetail">共接龙 0 句诗 · 最高连胜 0</p>
+    <p class="over-best" id="finalBest"></p>
+    <button id="restartBtn" class="primary-btn">再来一局</button>
+    <button id="backBtn" class="ghost-btn">返回首页</button>
+  </div>
+</div>
+
+<script src="poems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
